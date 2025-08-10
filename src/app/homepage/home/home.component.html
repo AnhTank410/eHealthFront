@@ -1,0 +1,173 @@
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-text">
+          <h1>Book Appointment With Trusted Doctors</h1>
+          <div class="hero-subtitle">
+            <div class="subtitle-line">
+              <img src="https://cdn-icons-png.flaticon.com/64/3097/3097957.png" alt="Group" class="subtitle-icon">
+              <span>Simply browse through our extensive list of trusted doctors, schedule your appointment hassle-free.</span>
+            </div>
+          </div>
+          <button class="btn-primary" routerLink="/alldoctor">
+            Book appointment
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-image-container">
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&h=700&fit=crop&crop=face" alt="Doctor" class="hero-main-image">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Speciality Section -->
+<section class="speciality-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Find by Speciality</h2>
+      <p>Simply browse through our extensive list of trusted doctors, schedule your appointment hassle-free.</p>
+    </div>
+    
+    <div class="speciality-grid">
+      <div class="speciality-card" (click)="navigateToSpeciality('general-physician')">
+        <div class="speciality-icon">
+          <img src="https://cdn-icons-png.flaticon.com/128/2382/2382533.png" alt="General physician">
+        </div>
+        <h4>General physician</h4>
+      </div>
+      <div class="speciality-card" (click)="navigateToSpeciality('gynecologist')">
+        <div class="speciality-icon">
+          <img src="https://cdn-icons-png.flaticon.com/128/2966/2966327.png" alt="Gynecologist">
+        </div>
+        <h4>Gynecologist</h4>
+      </div>
+      <div class="speciality-card" (click)="navigateToSpeciality('dermatologist')">
+        <div class="speciality-icon">
+          <img src="https://cdn-icons-png.flaticon.com/128/2382/2382604.png" alt="Dermatologist">
+        </div>
+        <h4>Dermatologist</h4>
+      </div>
+      <div class="speciality-card" (click)="navigateToSpeciality('pediatricians')">
+        <div class="speciality-icon">
+          <img src="https://cdn-icons-png.flaticon.com/128/2382/2382587.png" alt="Pediatricians">
+        </div>
+        <h4>Pediatricians</h4>
+      </div>
+      <div class="speciality-card" (click)="navigateToSpeciality('neurologist')">
+        <div class="speciality-icon">
+          <img src="https://cdn-icons-png.flaticon.com/128/2382/2382613.png" alt="Neurologist">
+        </div>
+        <h4>Neurologist</h4>
+      </div>
+      <div class="speciality-card" (click)="navigateToSpeciality('gastroenterologist')">
+        <div class="speciality-icon">
+          <img src="https://cdn-icons-png.flaticon.com/128/2966/2966334.png" alt="Gastroenterologist">
+        </div>
+        <h4>Gastroenterologist</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Top Doctors Section -->
+<section class="doctors-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Top Doctors to Book</h2>
+      <p>Simply browse through our extensive list of trusted doctors.</p>
+    </div>
+    
+    <div class="doctors-grid">
+      <div class="doctor-card-item" *ngFor="let doctor of topDoctors" (click)="viewDoctorProfile(doctor.id)">
+        <div class="doctor-image">
+          <img [src]="doctor.image" [alt]="doctor.name">
+          <div class="available-badge" [class.unavailable]="!doctor.available">
+            {{doctor.available ? 'Available' : 'Busy'}}
+          </div>
+        </div>
+        <div class="doctor-details">
+          <h4>{{doctor.name}}</h4>
+          <p>{{doctor.speciality}}</p>
+          <div class="rating">
+            <div class="stars">
+              <span *ngFor="let star of [1,2,3,4,5]" 
+                    [class.filled]="star <= doctor.rating">★</span>
+            </div>
+            <span class="rating-number">({{doctor.rating}})</span>
+          </div>
+          <div class="doctor-fee">
+            <span class="fee-amount">${{doctor.fee}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="text-center">
+      <button class="btn-secondary" routerLink="/alldoctor">View more</button>
+    </div>
+  </div>
+</section>
+
+<!-- Banner Section -->
+<section class="banner-section">
+  <div class="container">
+    <div class="banner-content">
+      <div class="banner-left">
+        <h2>Book Appointment With 100+ Trusted Doctors</h2>
+        <p>Get access to expert medical care from the comfort of your home. Our trusted doctors are here to help you with all your healthcare needs.</p>
+        <div class="banner-features">
+          <div class="feature-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 12l2 2 4-4"/>
+              <circle cx="12" cy="12" r="10"/>
+            </svg>
+            <span>Verified Doctors</span>
+          </div>
+          <div class="feature-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12,6 12,12 16,14"/>
+            </svg>
+            <span>24/7 Support</span>
+          </div>
+          <div class="feature-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>Secure & Private</span>
+          </div>
+        </div>
+        <button class="btn-primary" routerLink="/alldoctor">
+          Book Appointment
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+      <div class="banner-right">
+        <div class="banner-image-container">
+          <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=500&h=400&fit=crop" alt="Doctors team" class="banner-image">
+          <div class="stats-overlay">
+            <div class="stat-item">
+              <div class="stat-number">100+</div>
+              <div class="stat-label">Expert Doctors</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">50k+</div>
+              <div class="stat-label">Happy Patients</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

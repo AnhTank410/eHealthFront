@@ -1,0 +1,379 @@
+<div class="appointment-details-container">
+  <div class="appointment-details-header">
+    <button class="back-button" (click)="goBack()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15,18 9,12 15,6"/>
+      </svg>
+      Quay lại
+    </button>
+    
+    <div class="appointment-info" *ngIf="appointment && patient">
+      <h1>Chi tiết cuộc hẹn</h1>
+      <div class="appointment-meta">
+        <span class="appointment-time">{{formatDate(appointment.date)}} - {{appointment.time}}</span>
+        <span class="appointment-status" [ngClass]="getStatusClass(appointment.status)">
+          {{getStatusText(appointment.status)}}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="appointment-details-content" *ngIf="patient">
+    <!-- Patient Summary Card -->
+    <div class="patient-summary-card">
+      <div class="patient-avatar-section">
+        <img [src]="patient.avatar" [alt]="patient.name" *ngIf="patient.avatar" class="patient-avatar-large">
+        <div *ngIf="!patient.avatar" class="avatar-placeholder-large">
+          {{patient.name.charAt(0)}}
+        </div>
+      </div>
+      
+      <div class="patient-basic-info">
+        <h2>{{patient.name}}</h2>
+        <div class="patient-details-grid">
+          <div class="detail-item">
+            <span class="label">Tuổi:</span>
+            <span class="value">{{patient.age}}</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Giới tính:</span>
+            <span class="value">{{patient.gender}}</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Nhóm máu:</span>
+            <span class="value">{{patient.bloodType}}</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Điện thoại:</span>
+            <span class="value">{{patient.phone}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs Navigation -->
+    <div class="tabs-navigation">
+      <button 
+        class="tab-button" 
+        [class.active]="activeTab === 'overview'"
+        (click)="setActiveTab('overview')">
+        Tổng quan
+      </button>
+      <button 
+        class="tab-button" 
+        [class.active]="activeTab === 'history'"
+        (click)="setActiveTab('history')">
+        Lịch sử khám
+      </button>
+      <button 
+        class="tab-button" 
+        [class.active]="activeTab === 'record'"
+        (click)="setActiveTab('record')">
+        Ghi hồ sơ khám
+      </button>
+    </div>
+
+    <!-- Tab Content -->
+    <div class="tab-content">
+      
+      <!-- Overview Tab -->
+      <div *ngIf="activeTab === 'overview'" class="tab-pane">
+        <div class="overview-grid">
+          
+          <!-- Contact Information -->
+          <div class="info-section">
+            <h3>Thông tin liên hệ</h3>
+            <div class="info-content">
+              <div class="info-row">
+                <span class="label">Email:</span>
+                <span class="value">{{patient.email}}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">Địa chỉ:</span>
+                <span class="value">{{patient.address}}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">Người liên hệ khẩn cấp:</span>
+                <span class="value">{{patient.emergencyContact.name}} ({{patient.emergencyContact.relationship}})</span>
+              </div>
+              <div class="info-row">
+                <span class="label">SĐT khẩn cấp:</span>
+                <span class="value">{{patient.emergencyContact.phone}}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Medical Information -->
+          <div class="info-section">
+            <h3>Thông tin y tế</h3>
+            <div class="info-content">
+              <div class="info-row">
+                <span class="label">Dị ứng:</span>
+                <div class="allergies-list">
+                  <span *ngFor="let allergy of patient.allergies" class="allergy-tag">{{allergy}}</span>
+                  <span *ngIf="patient.allergies.length === 0" class="no-data">Không có</span>
+                </div>
+              </div>
+              <div class="info-row">
+                <span class="label">Tiền sử bệnh:</span>
+                <ul class="medical-list">
+                  <li *ngFor="let history of patient.medicalHistory">{{history}}</li>
+                  <li *ngIf="patient.medicalHistory.length === 0" class="no-data">Không có</li>
+                </ul>
+              </div>
+              <div class="info-row">
+                <span class="label">Thuốc đang dùng:</span>
+                <ul class="medical-list">
+                  <li *ngFor="let medication of patient.currentMedications">{{medication}}</li>
+                  <li *ngIf="patient.currentMedications.length === 0" class="no-data">Không có</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Current Appointment -->
+          <div class="info-section" *ngIf="appointment">
+            <h3>Thông tin cuộc hẹn hiện tại</h3>
+            <div class="info-content">
+              <div class="info-row">
+                <span class="label">Lý do khám:</span>
+                <span class="value">{{appointment.reason}}</span>
+              </div>
+              <div class="info-row" *ngIf="appointment.notes">
+                <span class="label">Ghi chú:</span>
+                <span class="value">{{appointment.notes}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Medical History Tab -->
+      <div *ngIf="activeTab === 'history'" class="tab-pane">
+        <div class="medical-history-section">
+          <h3>Lịch sử khám bệnh</h3>
+          
+          <div class="medical-records-list" *ngIf="medicalRecords.length > 0; else noRecords">
+            <div *ngFor="let record of medicalRecords" class="medical-record-card">
+              <div class="record-header">
+                <div class="record-date">{{formatDate(record.date)}}</div>
+                <div class="record-doctor">{{record.doctorName}}</div>
+              </div>
+              
+              <div class="record-content">
+                <div class="record-main-info">
+                  <div class="diagnosis">
+                    <strong>Chẩn đoán:</strong> {{record.diagnosis}}
+                  </div>
+                  <div class="symptoms">
+                    <strong>Triệu chứng:</strong> {{record.symptoms}}
+                  </div>
+                  <div class="treatment">
+                    <strong>Điều trị:</strong> {{record.treatment}}
+                  </div>
+                  <div class="prescription" *ngIf="record.prescription">
+                    <strong>Đơn thuốc:</strong> {{record.prescription}}
+                  </div>
+                </div>
+                
+                <div class="record-vitals">
+                  <h4>Chỉ số sinh hiệu</h4>
+                  <div class="vitals-grid">
+                    <div class="vital-item">
+                      <span class="vital-label">Huyết áp:</span>
+                      <span class="vital-value">{{record.vitals.bloodPressure}}</span>
+                    </div>
+                    <div class="vital-item">
+                      <span class="vital-label">Nhịp tim:</span>
+                      <span class="vital-value">{{record.vitals.heartRate}} bpm</span>
+                    </div>
+                    <div class="vital-item">
+                      <span class="vital-label">Nhiệt độ:</span>
+                      <span class="vital-value">{{record.vitals.temperature}}°C</span>
+                    </div>
+                    <div class="vital-item">
+                      <span class="vital-label">Cân nặng:</span>
+                      <span class="vital-value">{{record.vitals.weight}} kg</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="record-footer" *ngIf="record.notes || record.followUp">
+                <div class="notes" *ngIf="record.notes">
+                  <strong>Ghi chú:</strong> {{record.notes}}
+                </div>
+                <div class="follow-up" *ngIf="record.followUp">
+                  <strong>Tái khám:</strong> {{record.followUp}}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ng-template #noRecords>
+            <div class="no-records">
+              <div class="empty-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14,2 14,8 20,8"/>
+                  <line x1="16" y1="13" x2="8" y2="13"/>
+                  <line x1="16" y1="17" x2="8" y2="17"/>
+                  <polyline points="10,9 9,9 8,9"/>
+                </svg>
+              </div>
+              <h4>Chưa có lịch sử khám bệnh</h4>
+              <p>Bệnh nhân chưa có hồ sơ khám bệnh nào trong hệ thống</p>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+
+      <!-- New Medical Record Tab -->
+      <div *ngIf="activeTab === 'record'" class="tab-pane">
+        <div class="new-record-section">
+          <h3>Ghi hồ sơ khám bệnh</h3>
+          
+          <form class="medical-record-form" (ngSubmit)="saveNewRecord()">
+            
+            <!-- Basic Information -->
+            <div class="form-section">
+              <h4>Thông tin cơ bản</h4>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="symptoms">Triệu chứng *</label>
+                  <textarea 
+                    id="symptoms" 
+                    [(ngModel)]="newRecord.symptoms" 
+                    name="symptoms"
+                    placeholder="Mô tả triệu chứng của bệnh nhân..."
+                    rows="3"
+                    required></textarea>
+                </div>
+                
+                <div class="form-group">
+                  <label for="diagnosis">Chẩn đoán *</label>
+                  <textarea 
+                    id="diagnosis" 
+                    [(ngModel)]="newRecord.diagnosis" 
+                    name="diagnosis"
+                    placeholder="Chẩn đoán bệnh..."
+                    rows="3"
+                    required></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Treatment and Prescription -->
+            <div class="form-section">
+              <h4>Điều trị và đơn thuốc</h4>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="treatment">Phương pháp điều trị</label>
+                  <textarea 
+                    id="treatment" 
+                    [(ngModel)]="newRecord.treatment" 
+                    name="treatment"
+                    placeholder="Mô tả phương pháp điều trị..."
+                    rows="3"></textarea>
+                </div>
+                
+                <div class="form-group">
+                  <label for="prescription">Đơn thuốc</label>
+                  <textarea 
+                    id="prescription" 
+                    [(ngModel)]="newRecord.prescription" 
+                    name="prescription"
+                    placeholder="Liệt kê các loại thuốc và liều dùng..."
+                    rows="3"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vital Signs -->
+            <div class="form-section">
+              <h4>Chỉ số sinh hiệu</h4>
+              <div class="vitals-form-grid">
+                <div class="form-group">
+                  <label for="bloodPressure">Huyết áp</label>
+                  <input 
+                    type="text" 
+                    id="bloodPressure" 
+                    [(ngModel)]="newRecord.vitals!.bloodPressure" 
+                    name="bloodPressure"
+                    placeholder="VD: 120/80">
+                </div>
+                
+                <div class="form-group">
+                  <label for="heartRate">Nhịp tim (bpm)</label>
+                  <input 
+                    type="number" 
+                    id="heartRate" 
+                    [(ngModel)]="newRecord.vitals!.heartRate" 
+                    name="heartRate"
+                    placeholder="72">
+                </div>
+                
+                <div class="form-group">
+                  <label for="temperature">Nhiệt độ (°C)</label>
+                  <input 
+                    type="number" 
+                    step="0.1"
+                    id="temperature" 
+                    [(ngModel)]="newRecord.vitals!.temperature" 
+                    name="temperature"
+                    placeholder="36.5">
+                </div>
+                
+                <div class="form-group">
+                  <label for="weight">Cân nặng (kg)</label>
+                  <input 
+                    type="number" 
+                    id="weight" 
+                    [(ngModel)]="newRecord.vitals!.weight" 
+                    name="weight"
+                    placeholder="65">
+                </div>
+              </div>
+            </div>
+
+            <!-- Notes and Follow-up -->
+            <div class="form-section">
+              <h4>Ghi chú và tái khám</h4>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="notes">Ghi chú thêm</label>
+                  <textarea 
+                    id="notes" 
+                    [(ngModel)]="newRecord.notes" 
+                    name="notes"
+                    placeholder="Ghi chú thêm về tình trạng bệnh nhân..."
+                    rows="3"></textarea>
+                </div>
+                
+                <div class="form-group">
+                  <label for="followUp">Lịch tái khám</label>
+                  <input 
+                    type="text" 
+                    id="followUp" 
+                    [(ngModel)]="newRecord.followUp" 
+                    name="followUp"
+                    placeholder="VD: Tái khám sau 2 tuần">
+                </div>
+              </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+              <button type="button" class="btn-secondary" (click)="setActiveTab('overview')">
+                Hủy
+              </button>
+              <button type="submit" class="btn-primary">
+                Lưu hồ sơ khám bệnh
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

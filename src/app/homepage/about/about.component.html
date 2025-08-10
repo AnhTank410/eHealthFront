@@ -1,0 +1,288 @@
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="breadcrumb">
+          <a routerLink="/">Home</a>
+          <span>/</span>
+          <span>About Us</span>
+        </div>
+        
+        <h1 class="hero-title">
+          About <span class="highlight">Prescripto</span>
+        </h1>
+        
+        <p class="hero-description">
+          We are committed to delivering comprehensive, compassionate, and cutting-edge healthcare 
+          services to our patients. Our mission is to ensure that quality healthcare is accessible 
+          to everyone, everywhere.
+        </p>
+        
+        <div class="hero-features">
+          <div class="feature-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 12l2 2 4-4"/>
+              <circle cx="12" cy="12" r="10"/>
+            </svg>
+            <span>Trusted Healthcare Platform</span>
+          </div>
+          <div class="feature-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+            <span>Award-Winning Medical Care</span>
+          </div>
+          <div class="feature-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12,6 12,12 16,14"/>
+            </svg>
+            <span>24/7 Patient Support</span>
+          </div>
+        </div>
+        
+        <div class="hero-actions">
+          <button class="btn-primary" (click)="navigateToAppointment()">
+            Book Appointment
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+          <button class="btn-secondary" (click)="navigateToContact()">
+            Contact Us
+          </button>
+        </div>
+      </div>
+      
+      <div class="hero-right">
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=600&h=500&fit=crop" 
+               alt="Healthcare Team" class="main-image">
+          
+          <div class="floating-stats">
+            <div class="stat-card">
+              <div class="stat-number">15+</div>
+              <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">100k+</div>
+              <div class="stat-label">Patients Served</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mission & Vision Section -->
+<section class="mission-section">
+  <div class="container">
+    <div class="mission-content">
+      <div class="mission-item">
+        <div class="mission-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7z"/>
+          </svg>
+        </div>
+        <h3>Our Mission</h3>
+        <p>
+          To provide accessible, high-quality healthcare services that improve the well-being 
+          of our communities while advancing medical knowledge through innovation and research.
+        </p>
+      </div>
+      
+      <div class="mission-item">
+        <div class="mission-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </div>
+        <h3>Our Vision</h3>
+        <p>
+          To be the leading healthcare platform that transforms how patients access and 
+          experience medical care, making quality healthcare a reality for everyone.
+        </p>
+      </div>
+      
+      <div class="mission-item">
+        <div class="mission-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12,2 22,8.5 22,15.5 12,22 2,15.5 2,8.5"/>
+            <line x1="12" y1="22" x2="12" y2="15.5"/>
+            <polyline points="22,8.5 12,15.5 2,8.5"/>
+          </svg>
+        </div>
+        <h3>Our Values</h3>
+        <p>
+          Compassion, integrity, excellence, and innovation guide everything we do. 
+          We believe in treating every patient with dignity and respect.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Achievements Section -->
+<section class="achievements-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Our Achievements</h2>
+      <p>Numbers that speak for our commitment to excellence in healthcare</p>
+    </div>
+    
+    <div class="achievements-grid">
+      <div class="achievement-card" *ngFor="let achievement of achievements">
+        <div class="achievement-icon">
+          <span class="emoji">{{achievement.icon}}</span>
+        </div>
+        <div class="achievement-number">{{achievement.number}}</div>
+        <h4 class="achievement-label">{{achievement.label}}</h4>
+        <p class="achievement-description">{{achievement.description}}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Story Section -->
+<section class="story-section">
+  <div class="container">
+    <div class="story-content">
+      <div class="story-left">
+        <div class="story-images">
+          <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=400&h=300&fit=crop" 
+               alt="Modern Hospital" class="story-image-1">
+          <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=300&h=400&fit=crop" 
+               alt="Medical Technology" class="story-image-2">
+        </div>
+      </div>
+      
+      <div class="story-right">
+        <div class="story-badge">
+          <span>Our Story</span>
+        </div>
+        
+        <h2>Building the Future of Healthcare</h2>
+        
+        <p>
+          Founded in 2010, Prescripto began as a simple idea: to make quality healthcare 
+          accessible to everyone. What started as a small clinic has now grown into a 
+          comprehensive healthcare platform serving thousands of patients.
+        </p>
+        
+        <p>
+          Our journey has been marked by continuous innovation, from implementing 
+          cutting-edge medical technologies to developing patient-centered care approaches 
+          that prioritize comfort, convenience, and clinical excellence.
+        </p>
+        
+        <div class="story-timeline">
+          <div class="timeline-item">
+            <div class="timeline-year">2010</div>
+            <div class="timeline-content">
+              <h4>Founded</h4>
+              <p>Started as a small family clinic</p>
+            </div>
+          </div>
+          
+          <div class="timeline-item">
+            <div class="timeline-year">2015</div>
+            <div class="timeline-content">
+              <h4>Digital Transformation</h4>
+              <p>Launched online appointment booking</p>
+            </div>
+          </div>
+          
+          <div class="timeline-item">
+            <div class="timeline-year">2020</div>
+            <div class="timeline-content">
+              <h4>Platform Expansion</h4>
+              <p>Became a comprehensive healthcare platform</p>
+            </div>
+          </div>
+          
+          <div class="timeline-item">
+            <div class="timeline-year">2025</div>
+            <div class="timeline-content">
+              <h4>AI Integration</h4>
+              <p>Implementing AI-powered healthcare solutions</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team Section -->
+<section class="team-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Meet Our Leadership Team</h2>
+      <p>Dedicated professionals leading the future of healthcare</p>
+    </div>
+    
+    <div class="team-grid">
+      <div class="team-card" *ngFor="let member of teamMembers">
+        <div class="team-image">
+          <img [src]="member.image" [alt]="member.name">
+          <div class="team-overlay">
+            <div class="social-links">
+              <a href="#" class="social-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                  <rect x="2" y="9" width="4" height="12"/>
+                  <circle cx="4" cy="4" r="2"/>
+                </svg>
+              </a>
+              <a href="#" class="social-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4l11.733 16h4.267l-11.733 -16z"/>
+                  <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="team-info">
+          <h4 class="team-name">{{member.name}}</h4>
+          <p class="team-position">{{member.position}}</p>
+          <p class="team-specialization" *ngIf="member.specialization">{{member.specialization}}</p>
+          <p class="team-description">{{member.description}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-content">
+      <div class="cta-text">
+        <h2>Ready to Experience Better Healthcare?</h2>
+        <p>
+          Join thousands of patients who trust Prescripto for their healthcare needs. 
+          Book your appointment today and experience the difference.
+        </p>
+      </div>
+      
+      <div class="cta-actions">
+        <button class="btn-primary large" (click)="navigateToAppointment()">
+          Book Your Appointment
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+        
+        <div class="cta-contact">
+          <span>Or call us at</span>
+          <a href="tel:+1234567890" class="phone-number">+1 (234) 567-890</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

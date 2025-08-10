@@ -1,0 +1,31 @@
+import { Routes } from '@angular/router';
+import { AddDoctorComponent } from './admin/add-doctor/add-doctor.component';
+import { AdminComponent } from './admin/admin.component';
+import { AppointmentComponent } from './appointment/appointment.component';
+import { LoginComponent } from './auth/login/login.component';
+import { SignupComponent } from './auth/signup/signup.component';
+import { AppointmentDetailComponent } from './doctor/appointment-detail/appointment-detail.component';
+import { DoctorComponent } from './doctor/doctor.component';
+import { AboutComponent } from './homepage/about/about.component';
+import { AlldoctorComponent } from './homepage/alldoctor/alldoctor.component';
+import { ContactComponent } from './homepage/contact/contact.component';
+import { HomeComponent } from './homepage/home/home.component';
+import { PatientAppointmentsComponent } from './patient/appointments/patient-appointments.component';
+import { PatientComponent } from './patient/home/patient.component';
+
+export const routes: Routes = [
+  { path: '', component: HomeComponent },
+  { path: 'about', component: AboutComponent },
+  { path: 'contact', component: ContactComponent },
+  { path: 'patient', component: PatientComponent },
+  { path: 'patient/appointments', component: PatientAppointmentsComponent },
+  { path: 'doctor', component: DoctorComponent },
+  { path: 'doctor/appointment/:id', component: AppointmentDetailComponent },
+  { path: 'alldoctor', component: AlldoctorComponent },
+  { path: 'admin', component: AdminComponent },
+  { path: 'admin/add-doctor', component: AddDoctorComponent },
+  { path: 'appointment', component: AppointmentComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'signup', component: SignupComponent },
+  { path: '**', redirectTo: '' }
+];

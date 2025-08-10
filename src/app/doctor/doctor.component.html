@@ -1,0 +1,175 @@
+<div class="doctor-container">
+  <!-- Doctor Header -->
+  <div class="doctor-header">
+    <div class="header-content">
+      <div class="doctor-info">
+        <div class="doctor-avatar">
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Doctor">
+        </div>
+        <div class="doctor-details">
+          <h1>Dr. Nguyễn Văn A</h1>
+          <p>Bác sĩ tim mạch | Bệnh viện Đa khoa</p>
+          <span class="status-online">Đang hoạt động</span>
+        </div>
+      </div>
+      
+      <div class="header-actions">
+        <button class="action-btn logout" routerLink="/home" >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16,17 21,12 16,7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          Đăng xuất
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="doctor-dashboard">
+    <main class="doctor-content">
+      <!-- Stats Section -->
+      <div class="stats-section">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon today">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-number">{{getTotalAppointmentsToday()}}</div>
+              <div class="stat-label">Cuộc hẹn hôm nay</div>
+            </div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon week">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-number">{{getTotalPatientsThisWeek()}}</div>
+              <div class="stat-label">Bệnh nhân tuần này</div>
+            </div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon pending">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12,6 12,12 16,14"/>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-number">{{getPendingAppointments()}}</div>
+              <div class="stat-label">Cuộc hẹn đang chờ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calendar Section -->
+      <div class="calendar-section">
+        <div class="calendar">
+        <!-- Calendar Header -->
+        <div class="calendar-header">
+          <div class="calendar-navigation">
+            <button class="nav-button" (click)="previousWeek()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15,18 9,12 15,6"/>
+              </svg>
+            </button>
+            
+            <div class="week-info">
+              <h2>Lịch tuần</h2>
+              <p *ngIf="currentWeek.length > 0">
+                {{formatDateRange()}}
+              </p>
+            </div>
+            
+            <button class="nav-button" (click)="nextWeek()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9,18 15,12 9,6"/>
+              </svg>
+            </button>
+          </div>
+          
+        </div>
+
+        <!-- Weekly Calendar Mini -->
+        <div class="weekly-calendar-mini">
+          <div class="mini-calendar-container">
+            <!-- Day Headers -->
+            <div class="day-mini" *ngFor="let day of currentWeek" 
+                [class.today]="day.isToday" 
+                [class.weekend]="day.date.getDay() === 0"
+                [class.selected]="selectedDate && isSameDay(day.date, selectedDate)"
+                (click)="onDayClick(day)">
+              <div class="day-header-mini">
+                <div class="day-name-mini">{{day.dayName}}</div>
+                <div class="day-number-mini" [class.today-number]="day.isToday">{{day.dayNumber}}</div>
+              </div>
+              <div class="appointments-count" *ngIf="getAppointmentCount(day) > 0">
+                {{getAppointmentCount(day)}} cuộc hẹn
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Selected Day Appointments -->
+        <div class="selected-day-appointments" *ngIf="selectedDate">
+          <div class="appointments-header">
+            <h3>Lịch hẹn ngày {{formatDate(selectedDate)}}</h3>
+            <span class="appointments-count-badge">{{selectedDayAppointments.length}} cuộc hẹn</span>
+          </div>
+
+          <div class="appointments-list" *ngIf="selectedDayAppointments.length > 0; else noAppointments">
+            <div class="appointment-item" *ngFor="let appointment of selectedDayAppointments" (click)="onAppointmentDetailsClick(appointment)">
+              <div class="appointment-time">
+                {{appointment.time}}
+              </div>
+              <div class="appointment-details">
+                <div class="patient-info">
+                  <div class="patient-avatar-small">
+                    <img [src]="appointment.patient.avatar" [alt]="appointment.patient.name" *ngIf="appointment.patient.avatar">
+                    <div *ngIf="!appointment.patient.avatar" class="avatar-placeholder-small">
+                      {{appointment.patient.name.charAt(0)}}
+                    </div>
+                  </div>
+                  <div class="patient-data">
+                    <h4>{{appointment.patient.name}}</h4>
+                    <p>{{appointment.patient.reason}}</p>
+                  </div>
+                </div>
+                <div class="appointment-status-large" [ngClass]="getStatusClass(appointment.patient.status)">
+                  {{getStatusText(appointment.patient.status)}}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ng-template #noAppointments>
+            <div class="no-appointments">
+              <div class="empty-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+              </div>
+              <h4>Không có cuộc hẹn</h4>
+              <p>Bạn không có cuộc hẹn nào trong ngày này</p>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+      </div>
+      
+    </main>
+  </div>
+</div>
